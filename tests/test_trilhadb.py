@@ -5,7 +5,12 @@ import unittest
 
 from trilhadb.catalog import extract_sqlite
 from trilhadb.redaction import redact
-from trilhadb.tools import audit_schema, describe_table, find_columns, list_relationships
+from trilhadb.tools import (
+    audit_schema,
+    describe_table,
+    find_columns,
+    list_relationships,
+)
 
 SCHEMA = pathlib.Path(__file__).parents[1] / "examples" / "sample_schema.sql"
 
