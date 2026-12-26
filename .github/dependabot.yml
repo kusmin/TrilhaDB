@@ -1,6 +1,8 @@
 # Atualizações de dependências em lote semanal.
-# Patch e minor vão agrupados num PR só; major fica fora do grupo
-# e abre PR individual, para revisão separada.
+# Piloto auto-merge (26/12/2026): só o grupo actions-patch é elegível,
+# e só com checks obrigatórios verdes (test 3.11/3.12). Minor fica em
+# grupo manual próprio; major abre PR individual. Merge não é deploy:
+# release continua manual.
 # Sem ecossistema pip por enquanto: o projeto usa só a stdlib e
 # não tem manifesto (pyproject.toml/requirements.txt). Quando um
 # manifesto existir, adicionar o bloco pip no mesmo padrão.
@@ -13,13 +15,19 @@ updates:
       day: monday
       time: "09:00"
       timezone: America/Sao_Paulo
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
     groups:
-      actions-minor-and-patch:
+      actions-patch:
+        patterns:
+          - "*"
+        update-types:
+          - patch
+      actions-minor-manual:
         patterns:
           - "*"
         update-types:
           - minor
-          - patch
