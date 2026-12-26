@@ -1,0 +1,25 @@
+# Atualizações de dependências em lote semanal.
+# Patch e minor vão agrupados num PR só; major fica fora do grupo
+# e abre PR individual, para revisão separada.
+# Sem ecossistema pip por enquanto: o projeto usa só a stdlib e
+# não tem manifesto (pyproject.toml/requirements.txt). Quando um
+# manifesto existir, adicionar o bloco pip no mesmo padrão.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      actions-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
