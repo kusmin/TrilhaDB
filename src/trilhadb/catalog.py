@@ -75,19 +75,19 @@ def extract_sqlite(path: str | Path) -> Catalog:
                 catalog.triggers.append(name)
             elif kind == "table":
                 table = Table(name=name)
-                for _cid, col, ctype, not_null, _default, pk in conn.execute(
+                for _cid, col, ctype, not_null, _default, pk in conn.execute(  # nosemgrep: seguranca.semgrep.selatora.py-sql-formatado -- PRAGMA com nome de tabela do catálogo SQLite local
                     f'PRAGMA table_info("{name}")'
                 ):
                     table.columns.append(
                         Column(col, ctype or "", bool(not_null), bool(pk))
                     )
-                for row in conn.execute(f'PRAGMA index_list("{name}")'):
+                for row in conn.execute(f'PRAGMA index_list("{name}")'):  # nosemgrep: seguranca.semgrep.selatora.py-sql-formatado -- PRAGMA com nome de tabela do catálogo SQLite local
                     table.indexes.append(row[1])
-                    for info in conn.execute(f'PRAGMA index_info("{row[1]}")'):
+                    for info in conn.execute(f'PRAGMA index_info("{row[1]}")'):  # nosemgrep: seguranca.semgrep.selatora.py-sql-formatado -- PRAGMA com nome de tabela do catálogo SQLite local
                         if info[2] not in table.indexed_columns:
                             table.indexed_columns.append(info[2])
                 catalog.tables.append(table)
-                for fk in conn.execute(f'PRAGMA foreign_key_list("{name}")'):
+                for fk in conn.execute(f'PRAGMA foreign_key_list("{name}")'):  # nosemgrep: seguranca.semgrep.selatora.py-sql-formatado -- PRAGMA com nome de tabela do catálogo SQLite local
                     # id, seq, table, from, to, on_update, on_delete, match
                     catalog.relationships.append(
                         Relationship(name, fk[3], fk[2], fk[4] or "id")
